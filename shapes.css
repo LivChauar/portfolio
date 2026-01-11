@@ -1,0 +1,211 @@
+.hero-shape {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    transition: transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Orange hollow circles (top left and bottom right) */
+.hero-circle-orange {
+    border: 18px solid #FF4402;
+    background-color: transparent;
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+}
+
+/* Top row: horizontal */
+.hero-circle-orange-1 {
+    top: calc(14% - 24px);
+    left: calc(6% - 96px);
+    width: 96px;
+    height: 96px;
+}
+
+.hero-circle-orange-2 {
+    top: calc(14% - 24px);
+    left: calc(6% - 96px + 96px);
+    width: 96px;
+    height: 96px;
+}
+
+.hero-circle-orange-3 {
+    top: calc(14% - 24px);
+    left: calc(6% - 96px + 192px);
+    width: 96px;
+    height: 96px;
+}
+
+/* Bottom row: horizontal on the right */
+.hero-circle-orange-4 {
+    bottom: 20%;
+    right: calc(24% - 160px);
+}
+
+.hero-circle-orange-5 {
+    bottom: 20%;
+    right: calc(24% - 160px - 120px);
+}
+
+.hero-circle-orange-6 {
+    bottom: 20%;
+    right: calc(24% - 160px - 240px);
+}
+
+/* Green rounded bars (bottom left) */
+.hero-bar-green {
+    background-color: #68E59C;
+    border: none;
+    border-radius: 36px;
+    height: 64px;
+}
+
+.hero-bar-green-1 {
+    width: 780px;
+    bottom: calc(30% + 12px);
+    left: -224px;
+}
+
+.hero-bar-green-2 {
+    width: 680px;
+    bottom: calc(30% + 12px - 64px - 6px);
+    left: -224px;
+}
+
+.hero-bar-green-3 {
+    width: 880px;
+    bottom: calc(30% + 12px - (64px * 2) - (6px * 2));
+    left: -224px;
+}
+
+/* Mint green zigzag lines (top right) */
+.hero-zigzag {
+    width: 320px;
+    height: 160px;
+    transform: rotate(-10deg);
+}
+
+.hero-zigzag-1 {
+    top: 14%;
+    right: -40px;
+}
+
+.hero-zigzag-2 {
+    top: calc(14% + 160px + 2px);
+    right: -40px;
+    transform: rotate(-10deg);
+}
+
+/* Small solid yellow circles */
+.hero-circle-yellow {
+    background-color: #FFF856;
+    border: none;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+}
+
+/* Bottom right: three small yellow circles */
+.hero-circle-yellow-1 {
+    bottom: 16%;
+    right: 18%;
+}
+
+.hero-circle-yellow-2 {
+    bottom: 16%;
+    right: 12%;
+}
+
+.hero-circle-yellow-3 {
+    bottom: 16%;
+    right: 6%;
+}
+
+/* Mid-left: two small yellow circles */
+.hero-circle-yellow-4 {
+    top: 40%;
+    left: 16%;
+}
+
+.hero-circle-yellow-5 {
+    top: 40%;
+    left: 12%;
+}
+
+/* Mid-bottom: two small yellow circles */
+.hero-circle-yellow-6 {
+    bottom: 26%;
+    left: 22%;
+}
+
+.hero-circle-yellow-7 {
+    bottom: 26%;
+    left: 18%;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    /* Hide right ring group on mobile */
+    .hero-circle-orange-4,
+    .hero-circle-orange-5,
+    .hero-circle-orange-6 {
+        display: none;
+    }
+    
+    /* Hide zigzag on mobile */
+    .hero-zigzag-1,
+    .hero-zigzag-2 {
+        display: none;
+    }
+    
+    /* Move left ring group to the right side on mobile - first two fully visible, third half visible */
+    .hero-circle-orange-1 {
+        top: calc(14% - 24px);
+        left: auto;
+        right: 20px; /* First ring fully visible from right edge */
+        width: 96px;
+        height: 96px;
+    }
+    
+    .hero-circle-orange-2 {
+        top: calc(14% - 24px);
+        left: auto;
+        right: calc(20px + 96px); /* Second ring fully visible, positioned next to first */
+        width: 96px;
+        height: 96px;
+    }
+    
+    .hero-circle-orange-3 {
+        top: calc(14% - 24px);
+        left: auto;
+        right: calc(20px + 192px); /* Third ring positioned so only half is visible (extends 48px into viewport) */
+        width: 96px;
+        height: 96px;
+    }
+    
+    /* Make green bars 24px thinner (from 64px to 40px) */
+    .hero-bar-green {
+        height: 40px;
+    }
+    
+    /* Adjust green bar spacing to 8px between them - give each different width with larger differences */
+    /* Bars extend from left (off-screen) to right (visible end within viewport) */
+    .hero-bar-green-1 {
+        bottom: calc(30% + 12px);
+        left: -160px; /* Left edge off-screen */
+        width: min(750px, calc(100vw + 160px - 20px)); /* Widest bar - Right end visible, 20px from edge */
+    }
+    
+    .hero-bar-green-2 {
+        bottom: calc(30% + 12px - 40px - 8px);
+        left: -140px; /* Left edge off-screen */
+        width: min(450px, calc(100vw + 140px - 20px)); /* Narrowest bar - Right end visible, 20px from edge */
+    }
+    
+    .hero-bar-green-3 {
+        bottom: calc(30% + 12px - (40px * 2) - (8px * 2));
+        left: -180px; /* Left edge off-screen */
+        width: min(600px, calc(100vw + 180px - 20px)); /* Medium width bar - Right end visible, 20px from edge */
+    }
+}
+
